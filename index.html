@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panorama SES · Mercado de seguros</title>
+<meta name="description" content="Painel do mercado supervisionado pela SUSEP (SES): seguros, VGBL, previdência, capitalização e resseguros, com dados ao vivo do Qlik Cloud.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:#ff0080;--pink-d:#de0078;--wine:#810044;--wine-d:#6d0037;
+  --ink:#1b1b1b;--muted:#5d5d66;--bg:#f7f7f9;--card:#fff;--line:#ebebef;
+  --r:24px;--row:52px;--gap:16px;
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:140px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",Verdana,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1360px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+
+/* faixa superior */
+.strip{background:var(--wine);color:#fff;font-size:13px}
+.strip .wrap{display:flex;gap:16px;justify-content:space-between;align-items:center;min-height:36px;flex-wrap:wrap}
+.strip b{font-weight:700}
+
+/* cabeçalho */
+header{position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 1px 0 var(--line)}
+.bar{display:flex;align-items:center;gap:24px;min-height:72px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:20px;letter-spacing:-.02em;flex:none}
+.logo i{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:var(--pink);color:#fff;font-style:normal;font-size:20px}
+.logo span{color:var(--pink)}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;font-weight:500;font-size:15px;padding:10px 14px;border-radius:999px;color:var(--ink);white-space:nowrap}
+nav a:hover{background:#fff0f7;color:var(--pink-d)}
+nav a[aria-current=page]{background:var(--pink);color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;border:0;font:700 15px/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer;flex:none}
+.btn.pink{background:var(--pink);color:#fff}.btn.pink:hover{background:var(--pink-d)}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--pink);color:var(--pink-d)}
+:focus-visible{outline:3px solid var(--wine);outline-offset:2px}
+
+/* hero */
+.hero{background:var(--pink);color:#fff;padding:clamp(40px,6vw,72px) 0 120px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-160px;width:520px;height:520px;border-radius:50%;background:var(--wine);opacity:.35}
+.hero .wrap{position:relative;z-index:1}
+.tag{display:inline-block;background:rgba(255,255,255,.18);padding:6px 14px;border-radius:999px;font-size:14px;font-weight:500;margin-bottom:18px}
+.hero h1{font-size:clamp(32px,5vw,56px);line-height:1.05;letter-spacing:-.03em;margin:0 0 14px;max-width:20ch;font-weight:800}
+.hero p{font-size:clamp(16px,1.6vw,19px);margin:0;max-width:56ch;opacity:.92}
+
+/* painel de filtros */
+.panel{background:#fff;border-radius:var(--r);box-shadow:0 18px 40px -18px rgba(129,0,68,.35);margin-top:-80px;position:relative;z-index:2;padding:18px}
+.panel-top{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+.panel-top h2{margin:0;font-size:15px;font-weight:700;color:var(--wine)}
+.filters{display:flex;flex-wrap:wrap;gap:10px}
+.filters .f{flex:1 1 170px;height:48px;border-radius:14px;background:var(--bg);overflow:hidden}
+.selections{height:44px;margin-top:12px;border-radius:14px;background:var(--bg);overflow:hidden}
+.pills{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.pills span{font-size:14px;font-weight:700;color:var(--muted);margin-right:4px}
+.pills button{min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--bg);font:500 14px/1 inherit;font-family:inherit;color:var(--ink);cursor:pointer}
+.pills button:hover{background:#fff0f7}
+.pills button[aria-pressed=true]{background:var(--wine);color:#fff}
+
+/* grade de visualizações */
+main{padding:28px 0 64px}
+.grid{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));grid-auto-rows:var(--row);gap:var(--gap)}
+.card{background:var(--card);border-radius:var(--r);padding:12px;box-shadow:0 1px 0 var(--line),0 8px 24px -16px rgba(27,27,27,.18);overflow:hidden;position:relative}
+.card.kpi{border-top:4px solid var(--pink)}
+.card qlik-embed{display:block;width:100%;height:100%}
+.f qlik-embed,.selections qlik-embed{display:block;width:100%;height:100%}
+@media (max-width:900px){
+  .grid{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}
+  .card{grid-column:1!important;grid-row:auto!important;height:var(--mh)}
+  .card.kpi{--mh:140px!important}
+  .bar .btn{display:none}
+  .hero::after{width:300px;height:300px;right:-120px;top:-120px}
+}
+
+/* estado de login / erro */
+.notice{background:#fff;border-radius:var(--r);padding:28px;max-width:720px;margin:0 auto;box-shadow:0 8px 24px -16px rgba(27,27,27,.18)}
+.notice h2{margin:0 0 8px;font-size:22px}
+.notice code{background:var(--bg);padding:2px 6px;border-radius:6px;font-size:14px;overflow-wrap:anywhere}
+
+footer{background:var(--ink);color:#d9d9de;font-size:14px;padding:40px 0}
+footer .wrap{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap}
+footer b{color:#fff}
+footer a{color:#fff}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="strip"><div class="wrap">
+  <span>Dados oficiais da SUSEP · <b id="reload">carregando…</b></span>
+  <span>Entre com a sua conta do Qlik Cloud para ver os dados</span>
+</div></div>
+
+<header><div class="wrap bar">
+  <a class="logo" href="#visao-geral" aria-label="Panorama SES, início"><i>S</i>Panorama&nbsp;<span>SES</span></a>
+  <nav id="nav" aria-label="Pastas do app"></nav>
+  <a class="btn pink" id="open-qlik" target="_blank" rel="noopener">Abrir no Qlik</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <span class="tag" id="hero-tag">Visão geral</span>
+  <h1 id="hero-h">Todo o mercado supervisionado, lado a lado.</h1>
+  <p id="hero-p">Seguros, VGBL, previdência, capitalização e resseguros no acumulado do ano.</p>
+</div></section>
+
+<div class="wrap">
+  <section class="panel" aria-label="Filtros">
+    <div class="panel-top">
+      <h2>Filtre do seu jeito</h2>
+      <button class="btn ghost" id="clear" type="button">Limpar seleções</button>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="pills" id="pills" hidden></div>
+    <div class="selections" id="selections"></div>
+  </section>
+</div>
+
+<main class="wrap">
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer><div class="wrap">
+  <div><b>Panorama SES</b><br>Fonte: SUSEP, Sistema de Estatísticas (SES).<br>Visualizações ao vivo do app <b>SES</b> no Qlik Cloud.</div>
+  <div>Você vê apenas o que a sua conta Qlik pode ver.<br>Sem acesso? Peça ao administrador para incluir você no space <b>AIU Demo Apps</b>.</div>
+</div></footer>
+
+<script src="config.js"></script>
+<script src="views.js"></script>
+<script>
+{
+  const C = window.SES_CONFIG, V = window.SES_VIEWS;
+  const $ = id => document.getElementById(id);
+  const MIN_H = {kpi:140, table:520, "pivot-table":520, map:420, treemap:420};
+
+  $("open-qlik").href = C.host + "/sense/app/" + C.appId;
+  $("nav").innerHTML = V.map(v => `<a href="#${v.slug}" data-slug="${v.slug}">${v.nav}</a>`).join("");
+
+  const embed = (id, ui) => {
+    const e = document.createElement("qlik-embed");
+    e.setAttribute("ui", ui || "analytics/chart");
+    e.setAttribute("app-id", C.appId);
+    if (id) e.setAttribute("object-id", id);
+    return e;
+  };
+
+  if (!C.clientId) {
+    $("grid").outerHTML = `<div class="notice"><h2>Falta configurar o login</h2>
+      <p>Crie um OAuth client do tipo <b>Single-page app</b> no Qlik Cloud e coloque o Client ID em <code>config.js</code>.</p></div>`;
+    $("reload").textContent = "configuração pendente";
+  } else {
+    const s = document.createElement("script");
+    s.crossOrigin = "anonymous";
+    s.type = "application/javascript";
+    s.src = "https://cdn.jsdelivr.net/npm/@qlik/embed-web-components@1/dist/index.min.js";
+    s.setAttribute("data-host", C.host);
+    s.setAttribute("data-client-id", C.clientId);
+    s.setAttribute("data-redirect-uri", new URL("oauth-callback.html", location.href).href);
+    s.setAttribute("data-access-token-storage", "session");
+    s.setAttribute("data-auto-redirect", "true");
+    document.head.appendChild(s);
+
+    $("selections").appendChild(embed(null, "analytics/selections"));
+
+    let docP = null;
+    const getDoc = () => docP || (docP = (async () => {
+      await customElements.whenDefined("qlik-embed");
+      const el = document.querySelector("#selections qlik-embed");
+      const ref = await el.getRefApi();
+      return ref.getDoc();
+    })().catch(e => { docP = null; throw e; }));
+
+    getDoc().then(async doc => {
+      const l = await doc.getAppLayout();
+      const t = l.qLastReloadTime;
+      $("reload").textContent = t ? "atualizado em " + new Date(t).toLocaleString("pt-BR", {dateStyle:"short", timeStyle:"short"}) : "atualizado";
+    }).catch(() => { $("reload").textContent = "aguardando login"; });
+
+    $("clear").addEventListener("click", () => getDoc().then(d => d.clearAll()));
+
+    const renderPills = async v => {
+      const p = $("pills");
+      if (!v.variable) { p.hidden = true; p.innerHTML = ""; return; }
+      p.hidden = false;
+      p.innerHTML = `<span>${v.variable.label}</span>` + v.variable.options
+        .map(o => `<button type="button" data-v="${o.v}" aria-pressed="false">${o.l}</button>`).join("");
+      try {
+        const doc = await getDoc();
+        const vr = await doc.getVariableByName(v.variable.name);
+        const cur = (await vr.getLayout()).qText;
+        const mark = val => p.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === val)));
+        mark(cur);
+        p.onclick = async e => {
+          const b = e.target.closest("button"); if (!b) return;
+          mark(b.dataset.v);
+          await vr.setStringValue(b.dataset.v);
+        };
+      } catch (e) { console.warn("variável", e); }
+    };
+
+    const show = () => {
+      const slug = location.hash.slice(1);
+      const v = V.find(x => x.slug === slug) || V[0];
+      document.querySelectorAll("#nav a").forEach(a => a.dataset.slug === v.slug ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+      document.querySelector('#nav a[aria-current=page]')?.scrollIntoView({block:"nearest", inline:"center"});
+      $("hero-tag").textContent = v.title;
+      $("hero-h").textContent = v.h;
+      $("hero-p").textContent = v.sub;
+      document.title = v.nav + " · Panorama SES";
+
+      const f = $("filters"); f.innerHTML = "";
+      v.filters.forEach(id => { const d = document.createElement("div"); d.className = "f"; d.appendChild(embed(id)); f.appendChild(d); });
+
+      const g = $("grid"); g.innerHTML = "";
+      v.objects.forEach(o => {
+        const d = document.createElement("div");
+        d.className = "card" + (o.type === "kpi" ? " kpi" : "");
+        d.style.gridColumn = `${o.c + 1} / span ${o.w}`;
+        d.style.gridRow = `${o.r + 1} / span ${o.h}`;
+        d.style.setProperty("--mh", Math.max(MIN_H[o.type] || 380, o.h * 44) + "px");
+        if (o.title) d.setAttribute("aria-label", o.title);
+        d.appendChild(embed(o.id, (C.classicTypes || []).includes(o.type) ? "classic/chart" : "analytics/chart"));
+        g.appendChild(d);
+      });
+      renderPills(v);
+    };
+    addEventListener("hashchange", () => { show(); scrollTo({top:0}); });
+    show();
+  }
+}
+</script>
+</body>
+</html>

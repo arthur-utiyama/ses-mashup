@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Entrando…</title>
+<script src="config.js"></script>
+<script>
+  var s = document.createElement("script");
+  s.crossOrigin = "anonymous";
+  s.type = "application/javascript";
+  s.src = "https://cdn.jsdelivr.net/npm/@qlik/embed-web-components@1/dist/oauth-callback.js";
+  s.setAttribute("data-host", window.SES_CONFIG.host);
+  document.head.appendChild(s);
+</script>
+</head>
+<body style="font:16px system-ui;color:#1b1b1b;display:grid;place-items:center;height:100vh;margin:0">Entrando no Qlik Cloud…</body>
+</html>
