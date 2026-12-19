@@ -43,9 +43,10 @@ def main() -> None:
         prompt = json.load(f)
     with open(os.path.join(AQUI, "worker.js"), encoding="utf-8") as f:
         codigo = f.read()
-    if "__PROMPT__" not in codigo:
-        sys.exit("worker.js sem o marcador __PROMPT__.")
-    codigo = codigo.replace("__PROMPT__", json.dumps(prompt, ensure_ascii=False), 1)
+    marcador = "const PROMPT = __PROMPT__;"
+    if codigo.count(marcador) != 1:
+        sys.exit("worker.js sem a linha `const PROMPT = __PROMPT__;`.")
+    codigo = codigo.replace(marcador, "const PROMPT = " + json.dumps(prompt, ensure_ascii=False) + ";")
 
     meta = {
         "main_module": "worker.js",
