@@ -76,7 +76,7 @@ const md = t => {
   const blocos = String(t).trim().split(/\n{2,}/);
   return blocos.map(b => {
     const linhas = b.split("\n");
-    const neg = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+    const neg = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/(^|[^*\w])\*(?!\s)([^*]+?)\*(?!\w)/g, "$1<em>$2</em>");
     if (linhas.length >= 2 && linhas.every(l => /^\s*\|.*\|\s*$/.test(l)) && /^\s*\|[\s:|-]+\|\s*$/.test(linhas[1])) {
       const cel = l => l.trim().replace(/^\||\|$/g, "").split("|").map(c => neg(c.trim()));
       const num = c => /^[-+R$\s\d.,%bimlp]+$/.test(c) && /\d/.test(c);
