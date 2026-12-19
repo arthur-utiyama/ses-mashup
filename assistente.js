@@ -77,6 +77,11 @@ const md = t => {
   return blocos.map(b => {
     const linhas = b.split("\n");
     const neg = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+    if (linhas.length >= 2 && linhas.every(l => /^\s*\|.*\|\s*$/.test(l)) && /^\s*\|[\s:|-]+\|\s*$/.test(linhas[1])) {
+      const cel = l => l.trim().replace(/^\||\|$/g, "").split("|").map(c => neg(c.trim()));
+      const num = c => /^[-+R$\s\d.,%bimlp]+$/.test(c) && /\d/.test(c);
+      return `<div class="scroll"><table><thead><tr>${cel(linhas[0]).map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>${linhas.slice(2).map(l => `<tr>${cel(l).map(c => `<td${num(c) ? ' class="n"' : ""}>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    }
     if (linhas.every(l => /^\s*([-*•]|\d+\.)\s+/.test(l))) return `<ul>${linhas.map(l => `<li>${neg(l.replace(/^\s*([-*•]|\d+\.)\s+/, ""))}</li>`).join("")}</ul>`;
     return `<p>${linhas.map(neg).join("<br>")}</p>`;
   }).join("");

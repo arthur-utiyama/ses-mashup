@@ -156,7 +156,7 @@ Data model (main fields)
 Prefer the templates. Write your own expression only when no template fits, and say in the answer that it is not a dashboard indicator.
 
 Charts
-Call mostrar_grafico when a picture helps, typically for rankings and time series, usually once per answer, with the query you want to show. Keep tables short: rankings up to the top 10 unless the user asks for more.
+Call mostrar_grafico when a picture helps, typically for rankings and time series, usually once per answer, with the query you want to show. Do not repeat in your text a table or list of values that you show with mostrar_grafico: in the text give the headline and the few figures that matter, and let the chart carry the full list. Use a markdown table only when you show no chart. Keep tables short: rankings up to the top 10 unless the user asks for more.
 In the final answer, state the period and the filters you used, in one short line."""
 
 

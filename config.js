@@ -6,5 +6,5 @@ window.SES_CONFIG = {
   // Não é segredo: clients SPA não têm secret.
   clientId: "01a288b29ba6583b7cbd87f130914289",
   // Endereço do Worker do assistente (worker/worker.js). Vazio = só o construtor guiado.
-  assistantUrl: ""
+  assistantUrl: "https://ses-assistente.arthur-utiyama.workers.dev"
 };
